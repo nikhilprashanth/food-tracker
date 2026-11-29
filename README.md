@@ -108,6 +108,10 @@ Features I haven't built yet but plan to:
 - [ ] Improve error handling features, and missing data for particular foods
 - [x] Add a food intake summary per day
 
+## Demo
+
+[Watch the demo on YouTube](https://youtu.be/QWDi2qksP20)
+
 ## Author
 
 Nikhil Prashanth — [GitHub profile](https://github.com/nikhilprashanth)
