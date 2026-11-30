@@ -28,6 +28,7 @@ def search_foods(query):
 
 
 def per_100g(food):
+    # Default every nutrient to 0.0 so a food with missing data doesn't crash
     values = {name: 0.0 for name in NUTRIENT_IDS}
     for n in food.get("foodNutrients", []):
         for name, nid in NUTRIENT_IDS.items():
@@ -38,11 +39,14 @@ def per_100g(food):
 
 
 def scale(values, grams):
+    #Scaling the amount of grams to what the user requires
     return {k: round(v * grams / 100, 1) for k, v in values.items()}
 
 
 def save_entry(entry):
     os.makedirs(os.path.dirname(LOG_PATH), exist_ok=True)
+    #JSON is a single list so we read the whole log, add entry to the end of the list
+    #and then rewrite it
     try:
         with open(LOG_PATH) as f:
             log = json.load(f)
